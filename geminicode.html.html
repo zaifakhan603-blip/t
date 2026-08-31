@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global Academic Solution | Knowledge. Innovation. Success.</title>
+  
+  <link rel="icon" type="image/png" href="assets/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* Global Reset & Base Fonts */
+    *, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #e2e8f0; }
+    html { font-family: 'Inter', sans-serif; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body { margin: 0; padding: 0; background-color: #f8fafc; color: #1e293b; -webkit-font-smoothing: antialiased; }
+
+    /* Custom Color Palette Variables */
+    :root {
+      --brand-navy: #0A2540;
+      --brand-blue: #0052CC;
+      --brand-sky: #0066FF;
+      --brand-dark: #051329;
+    }
+
+    /* Production CSS Utilities */
+    .bg-brand-navy { background-color: var(--brand-navy); }
+    .bg-brand-blue { background-color: var(--brand-blue); }
+    .bg-brand-sky { background-color: var(--brand-sky); }
+    .bg-brand-dark { background-color: var(--brand-dark); }
+    .text-brand-navy { color: var(--brand-navy); }
+    .text-brand-blue { color: var(--brand-blue); }
+    .text-brand-sky { color: var(--brand-sky); }
+    .border-brand-blue { border-color: var(--brand-blue); }
+
+    /* Layout & Structure */
+    .max-w-7xl { max-width: 80rem; margin-left: auto; margin-right: auto; }
+    .container-padding { padding-left: 1rem; padding-right: 1rem; }
+    @media (min-width: 640px) { .container-padding { padding-left: 1.5rem; padding-right: 1.5rem; } }
+    @media (min-width: 1024px) { .container-padding { padding-left: 2rem; padding-right: 2rem; } }
+
+    /* Grid & Flex Utilities */
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .hidden { display: none; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+
+    /* Keyframe Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .animate-fade-in { animation: fadeIn 0.8s ease-out forwards; }
+    .animate-slide-in { animation: slideInRight 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* Card & Container Aspect Ratios */
+    .hero-container {
+      width: 100%;
+      height: 480px;
+      position: relative;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      background-color: var(--brand-dark);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
+    }
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    
+    .slider-container {
+      width: 100%;
+      height: 420px;
+      position: relative;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      background-color: #ffffff;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Standardized Card Hover & Elevation Effects */
+    .service-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--brand-blue);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Fixed Image Frames */
+    .student-img-frame {
+      width: 100%;
+      height: 100%;
+      min-height: 400px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <header id="main-header" class="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 transition-all duration-300">
+    <div class="max-w-7xl container-padding h-20 flex items-center justify-between">
+      
+      <a href="index.html" class="flex items-center space-x-3 text-decoration-none group">
+        <img 
+          src="assets/logo.png" 
+          alt="Global Academic Solution Logo" 
+          class="h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+          onerror="this.onerror=null; this.src='https://via.placeholder.com/150x150/0A2540/FFFFFF?text=GAS+Logo';"
+        >
+        <div class="flex flex-col">
+          <span class="font-extrabold text-xl text-brand-navy tracking-tight leading-none">GLOBAL</span>
+          <span class="text-xs font-bold text-brand-sky tracking-widest mt-0.5">ACADEMIC SOLUTION</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center space-x-8">
+        <a href="#home" class="text-sm font-semibold text-slate-700 hover:text-brand-blue transition-colors">Home</a>
+        <a href="#about" class="text-sm font-semibold text-slate-700 hover:text-brand-blue transition-colors">About Us</a>
+        <a href="#services" class="text-sm font-semibold text-slate-700 hover:text-brand-blue transition-colors">Services</a>
+        <a href="#online-classes" class="text-sm font-semibold text-slate-700 hover:text-brand-blue transition-colors">Online Support</a>
+        <a href="#success" class="text-sm font-semibold text-slate-700 hover:text-brand-blue transition-colors">Success Stories</a>
+        <a href="#contact" class="text-sm font-semibold text-slate-700 hover:text-brand-blue transition-colors">Contact Us</a>
+      </nav>
+
+      <div class="hidden lg:flex items-center">
+        <a href="#signup" class="px-6 py-2.5 rounded-full bg-brand-blue hover:bg-brand-navy text-white text-sm font-semibold shadow-md transition-all duration-300 hover:shadow-lg">
+          Sign Up
+        </a>
+      </div>
+
+      <button id="menu-toggle" class="lg:hidden p-2 text-slate-700 hover:text-brand-blue focus:outline-none" aria-label="Toggle Navigation Menu">
+        <svg id="menu-icon-open" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg id="menu-icon-close" class="w-7 h-7 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 container-padding py-6 space-y-4 shadow-xl">
+      <a href="#home" class="mobile-link block text-base font-semibold text-slate-700 hover:text-brand-blue py-1">Home</a>
+      <a href="#about" class="mobile-link block text-base font-semibold text-slate-700 hover:text-brand-blue py-1">About Us</a>
+      <a href="#services" class="mobile-link block text-base font-semibold text-slate-700 hover:text-brand-blue py-1">Services</a>
+      <a href="#online-classes" class="mobile-link block text-base font-semibold text-slate-700 hover:text-brand-blue py-1">Online Support</a>
+      <a href="#success" class="mobile-link block text-base font-semibold text-slate-700 hover:text-brand-blue py-1">Success Stories</a>
+      <a href="#contact" class="mobile-link block text-base font-semibold text-slate-700 hover:text-brand-blue py-1">Contact Us</a>
+      <a href="#signup" class="mobile-link block text-center w-full mt-4 px-6 py-3 rounded-xl bg-brand-blue text-white font-semibold shadow-md">Sign Up</a>
+    </div>
+  </header>
+
+  <main class="pt-20">
+
+    <section id="home" class="py-8 lg:py-12 bg-slate-900">
+      <div class="max-w-7xl container-padding">
+        <div class="hero-container animate-fade-in">
+          <img 
+            src="assets/hero-banner.jpg" 
+            alt="Global Academic Solution Hero Banner" 
+            class="hero-img"
+            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1920&q=80';"
+          >
+        </div>
+      </div>
+    </section>
+
+    <section class="py-12 bg-slate-50 border-b border-slate-200">
+      <div class="max-w-7xl container-padding">
+        <div class="slider-container">
+          <div id="slider-track" class="w-full h-full relative">
+            <img 
+              id="slide-image"
+              src="assets/welcome-banner.jpg" 
+              alt="Welcome Promotional Banner" 
+              class="w-full h-full object-cover object-center animate-slide-in"
+              onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1920&q=80';"
+            >
+          </div>
+          <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 bg-slate-900/50 backdrop-blur-md px-3 py-1.5 rounded-full z-10">
+            <button class="w-8 h-2.5 rounded-full bg-brand-sky transition-all duration-300" aria-label="Slide 1"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="py-20 bg-white">
+      <div class="max-w-7xl container-padding">
+        <div style="max-width: 48rem; margin: 0 auto; text-align: center;" class="mb-16">
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight">About Global Academic Solution</h2>
+          <div style="width: 4rem; height: 0.25rem; margin: 0.75rem auto 0 auto;" class="bg-brand-blue rounded-full"></div>
+          <p class="mt-6 text-lg text-slate-600 leading-relaxed">
+            Global Academic Solution provides educational support and academic assistance to help students achieve their goals through quality education, innovative learning solutions, and global opportunities.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300">
+            <div style="width: 3.5rem; height: 3.5rem;" class="bg-blue-100 rounded-xl flex items-center justify-center mb-6 text-brand-blue">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-3">Our Mission</h3>
+            <p class="text-slate-600 leading-relaxed text-sm">To provide quality education, innovative learning experiences, and global perspectives that empower students and professionals to achieve their goals.</p>
+          </div>
+
+          <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300">
+            <div style="width: 3.5rem; height: 3.5rem;" class="bg-blue-100 rounded-xl flex items-center justify-center mb-6 text-brand-blue">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-3">Our Vision</h3>
+            <p class="text-slate-600 leading-relaxed text-sm">Building foundations, inspiring great futures, and establishing world-class standards in academic guidance and examination support.</p>
+          </div>
+
+          <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300">
+            <div style="width: 3.5rem; height: 3.5rem;" class="bg-blue-100 rounded-xl flex items-center justify-center mb-6 text-brand-blue">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-3">Why Choose Us</h3>
+            <p class="text-slate-600 leading-relaxed text-sm">Proven educational strategies, certified academic assistance, responsive support, and absolute commitment to student success.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="py-20 bg-slate-50 border-t border-slate-200">
+      <div class="max-w-7xl container-padding">
+        <div style="max-width: 48rem; margin: 0 auto; text-align: center;" class="mb-16">
+          <span class="text-brand-blue font-bold tracking-widest text-xs uppercase">Assistance Programs</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mt-2">Exam Assistance Programs</h2>
+          <div style="width: 4rem; height: 0.25rem; margin: 0.75rem auto 0 auto;" class="bg-brand-blue rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <a href="https://ged.com/" target="_blank" rel="noopener noreferrer" class="service-card group">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div style="width: 2.5rem; height: 2.5rem;" class="rounded-lg bg-blue-100 text-brand-blue flex items-center justify-center font-bold">GED</div>
+                <svg class="w-5 h-5 text-slate-400 group-hover:text-brand-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-blue transition-colors mb-2">GED Program</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">High school equivalency test preparation and academic guidance.</p>
+            </div>
+            <div style="margin-top: 1.5rem; padding-top: 1rem;" class="border-t border-slate-100 flex items-center text-xs font-semibold text-brand-blue">
+              <span>Learn More</span> <span class="ml-1">&rarr;</span>
+            </div>
+          </a>
+
+          <a href="https://www.comptia.org/" target="_blank" rel="noopener noreferrer" class="service-card group">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div style="width: 2.5rem; height: 2.5rem;" class="rounded-lg bg-blue-100 text-brand-blue flex items-center justify-center font-bold text-xs">CompTIA</div>
+                <svg class="w-5 h-5 text-slate-400 group-hover:text-brand-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-blue transition-colors mb-2">CompTIA</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">IT certification training and assessment support for tech careers.</p>
+            </div>
+            <div style="margin-top: 1.5rem; padding-top: 1rem;" class="border-t border-slate-100 flex items-center text-xs font-semibold text-brand-blue">
+              <span>Learn More</span> <span class="ml-1">&rarr;</span>
+            </div>
+          </a>
+
+          <a href="https://www.evolve.elsevier.com/education/hesi/" target="_blank" rel="noopener noreferrer" class="service-card group">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div style="width: 2.5rem; height: 2.5rem;" class="rounded-lg bg-blue-100 text-brand-blue flex items-center justify-center font-bold text-xs">HESI</div>
+                <svg class="w-5 h-5 text-slate-400 group-hover:text-brand-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-blue transition-colors mb-2">HESI Exam</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Healthcare and nursing admissions assessment preparation.</p>
+            </div>
+            <div style="margin-top: 1.5rem; padding-top: 1rem;" class="border-t border-slate-100 flex items-center text-xs font-semibold text-brand-blue">
+              <span>Learn More</span> <span class="ml-1">&rarr;</span>
+            </div>
+          </a>
+
+          <a href="https://www.atitesting.com/teas" target="_blank" rel="noopener noreferrer" class="service-card group">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div style="width: 2.5rem; height: 2.5rem;" class="rounded-lg bg-blue-100 text-brand-blue flex items-center justify-center font-bold text-xs">TEAS</div>
+                <svg class="w-5 h-5 text-slate-400 group-hover:text-brand-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-blue transition-colors mb-2">TEAS Exam</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Test of Essential Academic Skills for nursing candidates.</p>
+            </div>
+            <div style="margin-top: 1.5rem; padding-top: 1rem;" class="border-t border-slate-100 flex items-center text-xs font-semibold text-brand-blue">
+              <span>Learn More</span> <span class="ml-1">&rarr;</span>
+            </div>
+          </a>
+
+          <a href="https://www.evolve.elsevier.com/education/hesi/" target="_blank" rel="noopener noreferrer" class="service-card group">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div style="width: 2.5rem; height: 2.5rem;" class="rounded-lg bg-blue-100 text-brand-blue flex items-center justify-center font-bold text-xs">HESI A2</div>
+                <svg class="w-5 h-5 text-slate-400 group-hover:text-brand-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-blue transition-colors mb-2">HESI A2</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Targeted admission assessment assistance for health sciences.</p>
+            </div>
+            <div style="margin-top: 1.5rem; padding-top: 1rem;" class="border-t border-slate-100 flex items-center text-xs font-semibold text-brand-blue">
+              <span>Learn More</span> <span class="ml-1">&rarr;</span>
+            </div>
+          </a>
+
+          <a href="https://www.pmi.org/certifications/project-management-pmp" target="_blank" rel="noopener noreferrer" class="service-card group">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div style="width: 2.5rem; height: 2.5rem;" class="rounded-lg bg-blue-100 text-brand-blue flex items-center justify-center font-bold text-xs">PMP</div>
+                <svg class="w-5 h-5 text-slate-400 group-hover:text-brand-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-blue transition-colors mb-2">PMP Program</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Project Management Professional certification mentorship.</p>
+            </div>
+            <div style="margin-top: 1.5rem; padding-top: 1rem;" class="border-t border-slate-100 flex items-center text-xs font-semibold text-brand-blue">
+              <span>Learn More</span> <span class="ml-1">&rarr;</span>
+            </div>
+          </a>
+
+          <a href="https://hiset.ets.org/" target="_blank" rel="noopener noreferrer" class="service-card group">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div style="width: 2.5rem; height: 2.5rem;" class="rounded-lg bg-blue-100 text-brand-blue flex items-center justify-center font-bold text-xs">HISET</div>
+                <svg class="w-5 h-5 text-slate-400 group-hover:text-brand-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-blue transition-colors mb-2">HISET Test</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">High School Equivalency testing prep and learning strategy.</p>
+            </div>
+            <div style="margin-top: 1.5rem; padding-top: 1rem;" class="border-t border-slate-100 flex items-center text-xs font-semibold text-brand-blue">
+              <span>Learn More</span> <span class="ml-1">&rarr;</span>
+            </div>
+          </a>
+
+          <a href="https://home.pearsonvue.com/" target="_blank" rel="noopener noreferrer" class="service-card group">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div style="width: 2.5rem; height: 2.5rem;" class="rounded-lg bg-blue-100 text-brand-blue flex items-center justify-center font-bold text-xs">VUE</div>
+                <svg class="w-5 h-5 text-slate-400 group-hover:text-brand-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-blue transition-colors mb-2">PearsonVUE</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Comprehensive support for computer-based testing modules.</p>
+            </div>
+            <div style="margin-top: 1.5rem; padding-top: 1rem;" class="border-t border-slate-100 flex items-center text-xs font-semibold text-brand-blue">
+              <span>Learn More</span> <span class="ml-1">&rarr;</span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="online-classes" class="py-20 bg-white">
+      <div class="max-w-7xl container-padding">
+        <div style="max-width: 48rem; margin: 0 auto; text-align: center;" class="mb-16">
+          <span class="text-brand-blue font-bold tracking-widest text-xs uppercase">Online Learning</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mt-2">Online Classes Support</h2>
+          <div style="width: 4rem; height: 0.25rem; margin: 0.75rem auto 0 auto;" class="bg-brand-blue rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <a href="https://www.sophia.org/" target="_blank" rel="noopener noreferrer" class="service-card group">
+            <div>
+              <div style="width: 3rem; height: 3rem;" class="bg-brand-navy rounded-xl text-white flex items-center justify-center mb-6 shadow-md">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-brand-blue transition-colors flex items-center justify-between">
+                <span>Sophia Learning</span>
+                <svg class="w-5 h-5 text-slate-400 group-hover:text-brand-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </h3>
+              <p class="text-slate-600 text-sm leading-relaxed mb-6">Accelerate college credits with self-paced coursework and continuous academic assistance.</p>
+            </div>
+            <span class="text-sm font-semibold text-brand-blue group-hover:translate-x-1 transition-transform inline-block">Visit Sophia Portal &rarr;</span>
+          </a>
+
+          <a href="https://www.wgu.edu/" target="_blank" rel="noopener noreferrer" class="service-card group">
+            <div>
+              <div style="width: 3rem; height: 3rem;" class="bg-brand-navy rounded-xl text-white flex items-center justify-center mb-6 shadow-md">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 01-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-brand-blue transition-colors flex items-center justify-between">
+                <span>WGU Support</span>
+                <svg class="w-5 h-5 text-slate-400 group-hover:text-brand-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </h3>
+              <p class="text-slate-600 text-sm leading-relaxed mb-6">Competency-based educational course assistance for Western Governors University programs.</p>
+            </div>
+            <span class="text-sm font-semibold text-brand-blue group-hover:translate-x-1 transition-transform inline-block">Visit WGU Portal &rarr;</span>
+          </a>
+
+          <a href="https://www.straighterline.com/" target="_blank" rel="noopener noreferrer" class="service-card group">
+            <div>
+              <div style="width: 3rem; height: 3rem;" class="bg-brand-navy rounded-xl text-white flex items-center justify-center mb-6 shadow-md">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-brand-blue transition-colors flex items-center justify-between">
+                <span>StraighterLine</span>
+                <svg class="w-5 h-5 text-slate-400 group-hover:text-brand-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </h3>
+              <p class="text-slate-600 text-sm leading-relaxed mb-6">Transferable online college courses designed for quick credit completion and success.</p>
+            </div>
+            <span class="text-sm font-semibold text-brand-blue group-hover:translate-x-1 transition-transform inline-block">Visit StraighterLine Portal &rarr;</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="success" class="py-20 bg-slate-50 border-t border-slate-200">
+      <div class="max-w-7xl container-padding">
+        <div style="max-width: 48rem; margin: 0 auto; text-align: center;" class="mb-16">
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight">Student Success Stories</h2>
+          <div style="width: 4rem; height: 0.25rem; margin: 0.75rem auto 0 auto;" class="bg-brand-blue rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="bg-white p-8 rounded-2xl border border-dashed border-slate-300 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex text-amber-400 mb-4 space-x-1">
+                &#9733;&#9733;&#9733;&#9733;&#9733;
+              </div>
+              <div style="width: 4rem; height: 4rem;" class="rounded-full bg-slate-200 mb-4"></div>
+              <h3 class="text-lg font-bold text-slate-800">Student Profile</h3>
+              <span class="text-xs text-brand-blue font-semibold">Exam Assistance</span>
+              <p class="mt-4 text-sm text-slate-500 italic">"Student review and outcome testimonial ready for integration."</p>
+            </div>
+          </div>
+
+          <div class="bg-white p-8 rounded-2xl border border-dashed border-slate-300 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex text-amber-400 mb-4 space-x-1">
+                &#9733;&#9733;&#9733;&#9733;&#9733;
+              </div>
+              <div style="width: 4rem; height: 4rem;" class="rounded-full bg-slate-200 mb-4"></div>
+              <h3 class="text-lg font-bold text-slate-800">Student Profile</h3>
+              <span class="text-xs text-brand-blue font-semibold">Degree Support</span>
+              <p class="mt-4 text-sm text-slate-500 italic">"Student review and outcome testimonial ready for integration."</p>
+            </div>
+          </div>
+
+          <div class="bg-white p-8 rounded-2xl border border-dashed border-slate-300 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex text-amber-400 mb-4 space-x-1">
+                &#9733;&#9733;&#9733;&#9733;&#9733;
+              </div>
+              <div style="width: 4rem; height: 4rem;" class="rounded-full bg-slate-200 mb-4"></div>
+              <h3 class="text-lg font-bold text-slate-800">Student Profile</h3>
+              <span class="text-xs text-brand-blue font-semibold">Professional Certification</span>
+              <p class="mt-4 text-sm text-slate-500 italic">"Student review and outcome testimonial ready for integration."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="signup" class="py-20 bg-white">
+      <div class="max-w-7xl container-padding">
+        <div class="bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-800 grid grid-cols-1 lg:grid-cols-2">
+          
+          <div class="p-8 sm:p-12 lg:p-16 flex flex-col justify-center">
+            <h2 class="text-3xl font-extrabold text-white tracking-tight">Create Your Account</h2>
+            <p class="mt-2 text-slate-400 text-sm">Access academic support and registration tools.</p>
+
+            <div class="mt-8 space-y-3">
+              <a href="https://accounts.google.com/" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center py-3 border border-slate-700 rounded-xl text-white font-medium hover:bg-slate-800 transition-colors text-sm">
+                Continue with Google
+              </a>
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center py-3 bg-[#1877F2] hover:bg-blue-600 rounded-xl text-white font-medium transition-colors text-sm">
+                Continue with Facebook
+              </a>
+              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center py-3 bg-gradient-to-r from-purple-600 to-pink-500 hover:opacity-95 rounded-xl text-white font-medium transition-colors text-sm">
+                Continue with Instagram
+              </a>
+            </div>
+
+            <div class="relative my-6 text-center">
+              <span class="text-xs uppercase bg-slate-900 px-3 text-slate-500 font-semibold">Or Register With Email</span>
+            </div>
+
+            <form onsubmit="event.preventDefault();" class="space-y-4">
+              <input type="text" placeholder="Full Name" class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-brand-sky">
+              <input type="email" placeholder="Email Address" class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-brand-sky">
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-sky hover:bg-brand-blue text-white font-bold text-sm shadow-lg transition-all">
+                Register Account
+              </button>
+            </form>
+          </div>
+
+          <div class="relative hidden lg:block bg-slate-950">
+            <img 
+              src="assets/student-hero.jpg" 
+              alt="Global Academic Student" 
+              class="student-img-frame"
+              onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=80';"
+            >
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="py-20 bg-slate-50 border-t border-slate-200">
+      <div class="max-w-7xl container-padding">
+        <div style="max-width: 48rem; margin: 0 auto; text-align: center;" class="mb-16">
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy">Contact Us</h2>
+          <div style="width: 4rem; height: 0.25rem; margin: 0.75rem auto 0 auto;" class="bg-brand-blue rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <div class="space-y-6">
+            <h3 class="text-2xl font-bold text-slate-900">Get In Touch</h3>
+            <p class="text-slate-600 text-sm">Have questions about our exam assistance or online degree programs? Reach out directly.</p>
+
+            <div class="space-y-4 pt-4">
+              <a href="mailto:your-email@example.com" class="flex items-center space-x-4 p-4 rounded-xl bg-white border border-slate-200 hover:border-brand-blue transition-colors text-decoration-none">
+                <div class="text-brand-blue font-bold">Email:</div>
+                <span class="text-slate-700 text-sm font-medium">your-email@example.com</span>
+              </a>
+              <a href="https://wa.me/YourNumberHere" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-4 p-4 rounded-xl bg-white border border-slate-200 hover:border-brand-blue transition-colors text-decoration-none">
+                <div class="text-emerald-600 font-bold">WhatsApp:</div>
+                <span class="text-slate-700 text-sm font-medium">Direct Chat Support</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
+            <form onsubmit="event.preventDefault();" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Name</label>
+                <input type="text" placeholder="Your Name" class="w-full px-4 py-3 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-brand-blue">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Email</label>
+                <input type="email" placeholder="Email Address" class="w-full px-4 py-3 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-brand-blue">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Message</label>
+                <textarea rows="4" placeholder="How can we help?" class="w-full px-4 py-3 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-brand-blue"></textarea>
+              </div>
+              <button type="submit" class="w-full py-3 bg-brand-navy hover:bg-brand-blue text-white font-bold rounded-lg transition-colors text-sm">
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="fixed bottom-6 right-6 z-50">
+    <div id="whatsapp-popup" class="hidden mb-4 w-72 bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-emerald-600 p-4 text-white flex justify-between items-center">
+        <div>
+          <h4 class="font-bold text-sm">Global Academic Solution</h4>
+          <p class="text-xs text-emerald-100">Typically replies immediately</p>
+        </div>
+        <button id="whatsapp-close" class="text-white hover:opacity-80 font-bold">&times;</button>
+      </div>
+      <div class="p-4 bg-slate-50 text-xs text-slate-600 leading-relaxed">
+        Hello! How can we assist with your academic goals today?
+      </div>
+      <div class="p-3 bg-white border-t border-slate-100">
+        <a href="https://wa.me/YourNumberHere" target="_blank" rel="noopener noreferrer" class="block w-full py-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-center rounded-lg text-xs transition-colors text-decoration-none">
+          Start Chat
+        </a>
+      </div>
+    </div>
+
+    <button id="whatsapp-btn" style="width: 3.5rem; height: 3.5rem;" class="bg-emerald-500 hover:bg-emerald-600 text-white rounded-full shadow-2xl flex items-center justify-center transition-transform hover:scale-110 focus:outline-none">
+      <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-1.158 4.229 4.301-1.129z"/></svg>
+    </button>
+  </div>
+
+  <footer class="bg-brand-dark text-slate-400 py-12 border-t border-slate-800">
+    <div class="max-w-7xl container-padding">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+        <div>
+          <div class="flex items-center space-x-3 mb-4">
+            <img src="assets/logo.png" alt="Logo" class="h-8 w-auto" onerror="this.onerror=null; this.src='https://via.placeholder.com/150x150/0A2540/FFFFFF?text=GAS';" />
+            <span class="text-white font-bold tracking-tight">GLOBAL ACADEMIC</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">Knowledge. Innovation. Success.</p>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold text-sm mb-4">Quick Links</h4>
+          <ul class="space-y-2 text-xs p-0 list-none">
+            <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+            <li><a href="#about" class="hover:text-white transition-colors">About Us</a></li>
+            <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
+            <li><a href="#contact" class="hover:text-white transition-colors">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold text-sm mb-4">Featured Services</h4>
+          <ul class="space-y-2 text-xs p-0 list-none">
+            <li><a href="https://ged.com/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GED Program</a></li>
+            <li><a href="https://www.comptia.org/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">CompTIA Certifications</a></li>
+            <li><a href="https://www.atitesting.com/teas" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">TEAS Exam</a></li>
+            <li><a href="https://www.sophia.org/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Sophia Support</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold text-sm mb-4">Copyright</h4>
+          <p class="text-xs text-slate-500 leading-relaxed">&copy; Global Academic Solution. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Mobile Menu Toggle Logic
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    menuToggle.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        menuIconOpen.classList.add('hidden');
+        menuIconClose.classList.remove('hidden');
+      } else {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      }
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    // 2. Sticky Header Scroll Effect
+    const mainHeader = document.getElementById('main-header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) {
+        mainHeader.classList.add('shadow-md');
+      } else {
+        mainHeader.classList.remove('shadow-md');
+      }
+    });
+
+    // 3. Floating WhatsApp Popup Trigger
+    const whatsappBtn = document.getElementById('whatsapp-btn');
+    const whatsappPopup = document.getElementById('whatsapp-popup');
+    const whatsappClose = document.getElementById('whatsapp-close');
+
+    whatsappBtn.addEventListener('click', () => {
+      whatsappPopup.classList.toggle('hidden');
+    });
+
+    whatsappClose.addEventListener('click', () => {
+      whatsappPopup.classList.add('hidden');
+    });
+  </script>
+</body>
+</html>
